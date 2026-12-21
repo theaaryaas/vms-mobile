@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>BitVivid VMS</string>
+  <key>CFBundleDisplayName</key><string>BitVivid VMS</string>
+  <key>CFBundleIdentifier</key><string>com.bitvivid.vmsclient</string>
+  <key>CFBundleVersion</key><string>0.1.0</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleExecutable</key><string>BitVividVMS</string>
+  <key>LSRequiresIPhoneOS</key><true/>
+  <key>UILaunchScreen</key><dict/>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsArbitraryLoads</key><true/>
+  </dict>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Connects to VMS sites and restreamed cameras on the local network.</string>
+  <key>NSFaceIDUsageDescription</key>
+  <string>Unlock stored site credentials from the Keychain.</string>
+</dict>
+</plist>

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=BitVivid VMS
+Comment=Native BitVivid video management client
+Exec=bitvivid-vms
+Icon=bitvivid-vms
+Terminal=false
+Type=Application
+Categories=Video;AudioVideo;Network;

@@ -1,0 +1,1079 @@
+import { Theme } from "theme.slint";
+import { BrandMaterial } from "material_brand.slint";
+import { GhostBtn, Pill, ThemeDot, NavItem, TimelineBar, HudIcon } from "chrome.slint";
+import { Palette, ScrollView, VerticalBox } from "std-widgets.slint";
+import {
+    FilledButton, OutlineButton, TonalButton, TextField,
+    NavigationBar, Icons,
+    MaterialPalette, MaterialWindow
+} from "@material";
+
+export struct CameraRow {
+    site-id: string,
+    camera-id: int,
+    name: string,
+    group-name: string,
+    location: string,
+    site-name: string,
+    status: string,
+    is-ptz: bool,
+    group-id: int,
+}
+
+export struct TileRow {
+    index: int,
+    camera-name: string,
+    site-id: string,
+    camera-id: int,
+    group-id: int,
+    source: string,
+    mode: string,
+    alert: bool,
+    status: string,
+    col: int,
+    row: int,
+    col-span: int,
+    row-span: int,
+    is-ptz: bool,
+}
+
+export struct TreeRow {
+    kind: string,
+    name: string,
+    camera-id: int,
+    group-id: int,
+    site-id: string,
+    depth: int,
+    status: string,
+    is-ptz: bool,
+    extra: string,
+}
+
+export struct AlertRow {
+    id: int,
+    title: string,
+    message: string,
+    severity: string,
+    camera: string,
+    time: string,
+    is-read: bool,
+}
+
+export struct SiteRow {
+    id: string,
+    name: string,
+    api-url: string,
+    connected: bool,
+    username: string,
+}
+
+export struct ViewRow {
+    id: int,
+    name: string,
+    summary: string,
+}
+
+export struct LayoutRow {
+    id: string,
+    label: string,
+    category: string,
+}
+
+component Brand inherits HorizontalLayout {
+    spacing: 8px;
+    alignment: center;
+    Rectangle {
+        width: 92px; height: 28px; border-radius: 6px; background: #FFFFFF;
+        Text { text: "BitVivid"; color: #000000; font-weight: 700; font-size: 12px; horizontal-alignment: center; vertical-alignment: center; }
+    }
+}
+
+component RailBtn inherits Rectangle {
+    in-out property <string> label;
+    in-out property <bool> active;
+    callback clicked;
+    width: 38px; height: 38px; border-radius: 12px;
+    background: root.active ? Theme.purple : Theme.card;
+    Text { text: root.label; color: white; horizontal-alignment: center; vertical-alignment: center; }
+    TouchArea { clicked => { root.clicked(); } }
+}
+
+component Field inherits VerticalLayout {
+    in-out property <string> title;
+    in-out property <string> value;
+    in-out property <InputType> input-type: text;
+    spacing: 4px;
+    TextField {
+        label: root.title;
+        text <=> root.value;
+        input-type: root.input-type;
+    }
+}
+
+component TabChip inherits Rectangle {
+    in-out property <string> text;
+    in-out property <bool> active;
+    callback clicked;
+    border-radius: 6px;
+    background: root.active ? Theme.card-hover : transparent;
+    horizontal-stretch: 1;
+    HorizontalLayout {
+        padding-top: 6px; padding-bottom: 6px; alignment: center;
+        Text { text: root.text; color: root.active ? Theme.text : Theme.muted; font-size: 13px; font-weight: 600; horizontal-alignment: center; }
+    }
+    TouchArea { clicked => { root.clicked(); } }
+}
+
+component CoralBtn inherits OutlineButton {}
+component PinkBtn inherits TonalButton {}
+component PurpleBtn inherits FilledButton {}
+component PtzKey inherits Rectangle {
+    in-out property <string> label;
+    callback clicked;
+    border-radius: 8px; background: Theme.card; border-width: 1px; border-color: Theme.line;
+    HorizontalLayout { padding: 8px; Text { text: root.label; color: Theme.text; } }
+    TouchArea { clicked => { root.clicked(); } }
+}
+component StatCard inherits Rectangle {
+    in-out property <string> label;
+    in-out property <int> value;
+    in-out property <color> accent;
+    border-radius: 12px; background: Theme.card; border-width: 1px; border-color: root.accent; horizontal-stretch: 1;
+    VerticalLayout {
+        padding: 12px;
+        Text { text: root.label; color: root.accent; }
+        Text { text: root.value; color: Theme.text; font-size: 22px; font-weight: 700; }
+    }
+}
+
+component GridView inherits Rectangle {
+    in-out property <[TileRow]> tiles;
+    in-out property <int> columns: 2;
+    in-out property <int> rows: 2;
+    in-out property <int> drag-camera: -1;
+    callback select-tile(int);
+    callback drop-camera(int, int);
+    callback set-tile-mode(int, string);
+    background: transparent;
+    for t in root.tiles: Rectangle {
+        x: (parent.width * t.col / max(root.columns, 1));
+        y: (parent.height * t.row / max(root.rows, 1));
+        width: parent.width * t.col-span / max(root.columns, 1) - 10px;
+        height: parent.height * t.row-span / max(root.rows, 1) - 10px;
+        border-radius: 12px;
+        border-width: t.camera-name == "" ? 1px : 1px;
+        border-color: t.camera-name == "" ? Theme.line : #45464E;
+        background: Theme.tile;
+        clip: true;
+        VerticalLayout {
+            Rectangle {
+                height: 40px;
+                background: #071011e6;
+                HorizontalLayout {
+                    padding-left: 12px; padding-right: 12px; spacing: 8px; alignment: center;
+                    if t.camera-name != "": Pill {
+                        text: t.mode == "vod" ? "PLAYBACK" : "LIVE";
+                        fill: t.mode == "vod" ? #364B63 : #064E3B;
+                        ink: t.mode == "vod" ? #A5BAD7 : #A7F3D0;
+                    }
+                    Text {
+                        text: t.camera-name;
+                        color: Theme.text; font-weight: 700; font-size: 13px; overflow: elide;
+                    }
+                    if t.is-ptz: Text { text: "PTZ"; color: Theme.purple; font-size: 11px; font-weight: 700; }
+                    Rectangle { horizontal-stretch: 1; }
+                    if t.camera-name != "" && t.mode == "vod": Rectangle {
+                        border-radius: 6px; background: #071011d9;
+                        HorizontalLayout { padding-left: 8px; padding-right: 8px; padding-top: 2px; padding-bottom: 2px;
+                            Text { text: "02:14:08"; color: Theme.text; font-size: 11px; font-family: "Cascadia Mono"; }
+                        }
+                    }
+                    if t.camera-name != "" && t.mode != "vod": Text { text: t.source + " · 1080p"; color: Theme.muted; font-size: 11px; font-family: "Cascadia Mono"; }
+                }
+            }
+            Rectangle {
+                vertical-stretch: 1;
+                VerticalLayout {
+                    alignment: center; spacing: 6px;
+                    visible: t.camera-name == "";
+                    Rectangle {
+                        width: 40px; height: 40px; border-radius: 99px; background: Theme.card;
+                        Text { text: "+"; color: Theme.muted; font-size: 18px; horizontal-alignment: center; vertical-alignment: center; }
+                    }
+                    Text { text: "Drop camera here"; color: Theme.text; font-size: 13px; font-weight: 600; horizontal-alignment: center; }
+                    Text { text: "Assign from the camera tree for Live or Playback"; color: Theme.muted; font-size: 11px; horizontal-alignment: center; }
+                }
+            }
+            if t.camera-name != "": Rectangle {
+                height: 44px;
+                background: #071011f2;
+                HorizontalLayout {
+                    padding-left: 10px; padding-right: 10px; spacing: 8px; alignment: center;
+                    Rectangle {
+                        border-radius: 8px; background: #192123e6; border-width: 1px; border-color: Theme.line;
+                        HorizontalLayout {
+                            padding: 2px; spacing: 2px;
+                            Rectangle {
+                                border-radius: 6px;
+                                background: t.mode != "vod" ? Theme.purple : transparent;
+                                HorizontalLayout { padding-left: 10px; padding-right: 10px; padding-top: 4px; padding-bottom: 4px;
+                                    Text { text: "Live"; color: t.mode != "vod" ? #242F4E : Theme.muted; font-size: 11px; font-weight: 600; }
+                                }
+                                TouchArea { clicked => { root.set-tile-mode(t.index, "live"); } }
+                            }
+                            Rectangle {
+                                border-radius: 6px;
+                                background: t.mode == "vod" ? Theme.purple : transparent;
+                                HorizontalLayout { padding-left: 10px; padding-right: 10px; padding-top: 4px; padding-bottom: 4px;
+                                    Text { text: "Playback"; color: t.mode == "vod" ? #242F4E : Theme.muted; font-size: 11px; font-weight: 600; }
+                                }
+                                TouchArea { clicked => { root.set-tile-mode(t.index, "vod"); } }
+                            }
+                        }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    if t.mode != "vod": Rectangle {
+                        border-radius: 8px; background: #192123e6; border-width: 1px; border-color: Theme.line;
+                        HorizontalLayout { padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; spacing: 4px;
+                            Text { text: "⟲ Instant"; color: Theme.text; font-size: 11px; font-weight: 600; }
+                        }
+                    }
+                    HudIcon { glyph: "☆"; }
+                    if t.is-ptz: HudIcon { glyph: "⊕"; }
+                    HudIcon { glyph: "▣"; }
+                    HudIcon { glyph: "⛶"; }
+                }
+            }
+        }
+        TouchArea {
+            clicked => { root.select-tile(t.index); }
+            pointer-event(ev) => {
+                if (ev.kind == PointerEventKind.up && root.drag-camera > 0) {
+                    root.drop-camera(t.index, root.drag-camera);
+                    root.drag-camera = -1;
+                }
+            }
+        }
+    }
+}
+
+component LayoutDialog inherits Rectangle {
+    in-out property <[LayoutRow]> layouts;
+    in-out property <int> custom-cols;
+    in-out property <int> custom-rows;
+    callback close;
+    callback set-layout(string);
+    callback apply-custom;
+    background: #000000aa;
+    VerticalLayout {
+        alignment: center;
+        Rectangle {
+            width: 720px; height: 520px; border-radius: 14px; background: Theme.side; border-width: 1px; border-color: Theme.line;
+            VerticalLayout {
+                padding: 16px; spacing: 10px;
+                HorizontalLayout {
+                    Text { text: "Layout & Aspect Ratio"; color: Theme.text; font-size: 18px; font-weight: 700; }
+                    Rectangle { horizontal-stretch: 1; }
+                    OutlineButton { text: "Close"; clicked => { root.close(); } }
+                }
+                ScrollView {
+                    vertical-stretch: 1;
+                    VerticalBox {
+                        for item in root.layouts: Rectangle {
+                            border-radius: 10px; background: Theme.card;
+                            HorizontalLayout {
+                                padding: 8px;
+                                Text { text: item.category; color: Theme.muted; width: 140px; }
+                                Text { text: item.label; color: Theme.text; font-weight: 600; }
+                            }
+                            TouchArea { clicked => { root.set-layout(item.id); } }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    Text { text: "Custom"; color: Theme.muted; vertical-alignment: center; }
+                    Text { text: root.custom-cols + " × " + root.custom-rows; color: Theme.text; vertical-alignment: center; }
+                    OutlineButton { text: "Fewer cols"; clicked => { if (root.custom-cols > 1) { root.custom-cols = root.custom-cols - 1; } } }
+                    OutlineButton { text: "More cols"; clicked => { if (root.custom-cols < 10) { root.custom-cols = root.custom-cols + 1; } } }
+                    OutlineButton { text: "Fewer rows"; clicked => { if (root.custom-rows > 1) { root.custom-rows = root.custom-rows - 1; } } }
+                    OutlineButton { text: "More rows"; clicked => { if (root.custom-rows < 10) { root.custom-rows = root.custom-rows + 1; } } }
+                    PurpleBtn { text: "Apply"; clicked => { root.apply-custom(); } }
+                }
+            }
+        }
+    }
+}
+
+component TopBar inherits Rectangle {
+    in-out property <string> user-name;
+    in-out property <int> unread;
+    in-out property <[SiteRow]> sites;
+    in-out property <int> page;
+    in-out property <int> theme-id;
+    in-out property <bool> dark-mode;
+    callback focus-site(string);
+    height: 52px;
+    background: Theme.chrome;
+    HorizontalLayout {
+        padding-left: 16px; padding-right: 16px; spacing: 10px; alignment: center;
+        Brand {}
+        Text { text: "V100"; color: Theme.muted; font-size: 11px; font-family: "Cascadia Mono"; }
+        Rectangle {
+            border-radius: 8px; background: Theme.side; border-width: 1px; border-color: Theme.line;
+            HorizontalLayout {
+                padding-left: 10px; padding-right: 10px; padding-top: 6px; padding-bottom: 6px; spacing: 8px; alignment: center;
+                Rectangle { width: 6px; height: 6px; border-radius: 99px; background: Theme.green; }
+                Text { text: root.sites.length > 0 ? root.sites[0].name : "HQ Plant"; color: Theme.text; font-size: 12px; font-weight: 600; }
+                Text { text: "▾"; color: Theme.muted; }
+            }
+        }
+        Rectangle {
+            horizontal-stretch: 1;
+            max-width: 420px;
+            border-radius: 8px; background: Theme.side; border-width: 1px; border-color: Theme.line;
+            HorizontalLayout {
+                padding-left: 12px; padding-right: 12px; padding-top: 7px; padding-bottom: 7px;
+                Text { text: "⌕  Search cameras, events, or views…"; color: Theme.muted; font-size: 12px; }
+                Rectangle { horizontal-stretch: 1; }
+                Rectangle {
+                    border-radius: 4px; background: Theme.card;
+                    HorizontalLayout { padding-left: 6px; padding-right: 6px; padding-top: 1px; padding-bottom: 1px;
+                        Text { text: "⌘K"; color: Theme.muted; font-size: 11px; font-family: "Cascadia Mono"; }
+                    }
+                }
+            }
+        }
+        Rectangle { horizontal-stretch: 1; }
+        ThemeDot { label: "Midnight"; swatch: #BAC6EC; active: root.theme-id == 0; clicked => { root.theme-id = 0; } }
+        ThemeDot { label: "Royal"; swatch: #7C1AFD; active: root.theme-id == 1; clicked => { root.theme-id = 1; } }
+        ThemeDot { label: "Ocean"; swatch: #38BDF8; active: root.theme-id == 2; clicked => { root.theme-id = 2; } }
+        ThemeDot { label: "Forest"; swatch: #4ADE80; active: root.theme-id == 3; clicked => { root.theme-id = 3; } }
+        Rectangle {
+            border-radius: 8px; background: Theme.side; border-width: 1px; border-color: Theme.line;
+            HorizontalLayout { padding-left: 10px; padding-right: 10px; padding-top: 5px; padding-bottom: 5px;
+                Text { text: "CPU 18% · GPU 34% · NET 46 Mbps"; color: Theme.muted; font-size: 11px; font-family: "Cascadia Mono"; }
+            }
+        }
+        Rectangle {
+            border-radius: 8px; background: Theme.side; border-width: 1px; border-color: Theme.line;
+            HorizontalLayout { padding-left: 10px; padding-right: 10px; padding-top: 5px; padding-bottom: 5px; spacing: 8px; alignment: center;
+                Rectangle { width: 8px; height: 8px; border-radius: 99px; background: Theme.green; }
+                Text { text: "03:52"; color: Theme.muted; font-size: 11px; font-family: "Cascadia Mono"; }
+            }
+        }
+        GhostBtn { text: root.dark-mode ? "Dark" : "Light"; clicked => { root.dark-mode = !root.dark-mode; } }
+        Rectangle {
+            width: 32px; height: 32px; border-radius: 8px; background: Theme.card-hover;
+            Text { text: "🔔"; color: Theme.text; font-size: 12px; horizontal-alignment: center; vertical-alignment: center; }
+            if root.unread > 0: Rectangle {
+                x: 18px; y: -2px; min-width: 16px; height: 16px; border-radius: 99px; background: #93000A;
+                Text { text: root.unread; color: #FFDAD6; font-size: 9px; horizontal-alignment: center; vertical-alignment: center; }
+            }
+            TouchArea { clicked => { root.page = 2; } }
+        }
+        Rectangle {
+            border-radius: 99px; background: Theme.side; border-width: 1px; border-color: Theme.line;
+            HorizontalLayout {
+                padding-left: 4px; padding-right: 10px; padding-top: 4px; padding-bottom: 4px; spacing: 8px; alignment: center;
+                Rectangle {
+                    width: 24px; height: 24px; border-radius: 99px; background: #364B63;
+                    Text { text: "SA"; color: #A5BAD7; font-size: 9px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                }
+                Text { text: root.user-name; color: Theme.text; font-size: 13px; font-weight: 600; }
+            }
+        }
+    }
+}
+
+component MobileTop inherits Rectangle {
+    in-out property <string> user-name;
+    in-out property <int> unread;
+    height: 48px;
+    background: Theme.chrome;
+    HorizontalLayout {
+        padding: 8px; spacing: 8px; alignment: center;
+        Brand {}
+        Rectangle { horizontal-stretch: 1; }
+        Text { text: root.unread + " alerts"; color: Theme.muted; }
+    }
+}
+
+component AppNav inherits Rectangle {
+    in-out property <int> page;
+    in-out property <int> unread;
+    width: 84px;
+    background: Theme.chrome;
+    border-width: 1px;
+    border-color: Theme.line;
+    VerticalLayout {
+        padding-top: 12px; padding-bottom: 12px; spacing: 4px;
+        NavItem { glyph: "▣"; caption: "Monitor"; active: root.page == 0 || root.page == 1; clicked => { root.page = 0; } }
+        NavItem { glyph: "◉"; caption: "Alerts"; active: root.page == 2; badge: root.unread; clicked => { root.page = 2; } }
+        NavItem { glyph: "▤"; caption: "Site Maps"; active: false; }
+        NavItem { glyph: "◎"; caption: "Devices"; active: false; }
+        NavItem { glyph: "⌂"; caption: "Sites"; active: root.page == 3; clicked => { root.page = 3; } }
+        NavItem { glyph: "▤"; caption: "Reports"; active: false; }
+        Rectangle { vertical-stretch: 1; }
+        NavItem { glyph: "⚙"; caption: "Settings"; active: false; }
+    }
+}
+
+component WizardPage inherits Rectangle {
+    in-out property <string> name;
+    in-out property <string> api;
+    in-out property <string> keycloak;
+    in-out property <string> realm;
+    in-out property <string> client;
+    in-out property <string> user;
+    in-out property <string> pass;
+    in-out property <string> secret;
+    in-out property <string> status-text;
+    callback probe-api;
+    callback login;
+    background: Theme.bg;
+    VerticalLayout {
+        alignment: center;
+        padding: 32px;
+        spacing: 12px;
+        Brand {}
+        Text { text: "Connect a VMS site"; color: Theme.text; font-size: 22px; font-weight: 700; }
+        Text { text: "Keycloak URL is filled from /api/config/ and stays editable."; color: Theme.muted; }
+        Field { title: "Site name"; value <=> root.name; }
+        Field { title: "VMS API URL"; value <=> root.api; }
+        OutlineButton { text: "Probe config"; clicked => { root.probe-api(); } }
+        Field { title: "Keycloak URL"; value <=> root.keycloak; }
+        Field { title: "Realm"; value <=> root.realm; }
+        Field { title: "Client ID"; value <=> root.client; }
+        Field { title: "Client secret (optional)"; value <=> root.secret; }
+        Field { title: "Username"; value <=> root.user; }
+        Field { title: "Password"; value <=> root.pass; input-type: InputType.password; }
+        PurpleBtn { text: "Sign in"; clicked => { root.login(); } }
+        Text { text: root.status-text; color: Theme.muted; wrap: word-wrap; }
+    }
+}
+
+component LivePage inherits Rectangle {
+    in-out property <bool> is-mobile;
+    in-out property <int> layout-cols: 2;
+    in-out property <int> layout-rows: 2;
+    in-out property <int> live-count: 0;
+    in-out property <int> vod-count: 0;
+    in-out property <string> layout-label;
+    in-out property <string> search-query;
+    in-out property <[CameraRow]> cameras;
+    in-out property <[TreeRow]> tree-rows;
+    in-out property <[TileRow]> tiles;
+    in-out property <[ViewRow]> views;
+    in-out property <int> tree-tab;
+    in-out property <int> tree-page;
+    in-out property <int> tree-pages: 1;
+    in-out property <int> views-page;
+    in-out property <int> views-pages: 1;
+    in-out property <string> selected-camera;
+    in-out property <bool> selected-is-ptz;
+    in-out property <bool> show-layout-dialog;
+    in-out property <[LayoutRow]> layouts;
+    in-out property <int> custom-cols;
+    in-out property <int> custom-rows;
+    in-out property <int> drag-camera: -1;
+    in-out property <string> playback-day;
+    callback clear-grid;
+    callback all-live;
+    callback auto-layout();
+    callback save-view;
+    callback load-view(int);
+    callback assign-camera(int, int);
+    callback select-tile(int);
+    callback ptz(string);
+    callback set-layout(string);
+    callback apply-custom-grid;
+    callback set-source(int, string);
+    callback set-tile-mode(int, string);
+    callback open-playback(string, int, int);
+    callback refresh-tree();
+    callback tree-page-delta(int);
+    callback views-page-delta(int);
+    in-out property <bool> show-sidebar: true;
+    in-out property <int> wall-page: 2;
+    in-out property <int> wall-pages: 6;
+    in-out property <int> tree-mode: 0;
+    in-out property <bool> show-ptz: false;
+    background: Theme.bg;
+
+    HorizontalLayout {
+            spacing: 0;
+            padding: 0;
+            Rectangle {
+                width: root.show-sidebar ? 256px : 0px;
+                visible: root.show-sidebar;
+                background: Theme.side;
+                VerticalLayout {
+                    padding: 12px;
+                    spacing: 8px;
+                    Rectangle {
+                        border-radius: 8px; background: Theme.tile; border-width: 1px; border-color: Theme.line;
+                        HorizontalLayout {
+                            padding: 4px; spacing: 4px;
+                            TabChip { text: "Tree"; active: root.tree-tab == 0; clicked => { root.tree-tab = 0; } }
+                            TabChip { text: "Views"; active: root.tree-tab == 1; clicked => { root.tree-tab = 1; } }
+                        }
+                    }
+                    Rectangle {
+                        border-radius: 8px; background: Theme.card; border-width: 1px; border-color: Theme.line;
+                        HorizontalLayout {
+                            padding: 8px;
+                            Text { text: root.search-query == "" ? "Filter camera tree…" : root.search-query; color: Theme.muted; font-size: 12px; }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        GhostBtn { text: "Auto"; clicked => { root.auto-layout(); } }
+                        GhostBtn { text: "Fill"; clicked => { root.all-live(); } }
+                        GhostBtn { text: "Clear"; clicked => { root.clear-grid(); } }
+                    }
+                    Rectangle {
+                        border-radius: 8px; background: Theme.tile; border-width: 1px; border-color: Theme.line;
+                        HorizontalLayout {
+                            padding: 3px; spacing: 2px;
+                            TabChip { text: "Server Tree"; active: root.tree-mode == 0; clicked => { root.tree-mode = 0; } }
+                            TabChip { text: "Custom"; active: root.tree-mode == 1; clicked => { root.tree-mode = 1; } }
+                        }
+                    }
+                    Text { text: "Drag cameras onto any pane for Live or Playback."; color: Theme.muted; font-size: 11px; wrap: word-wrap; }
+                    Rectangle {
+                        vertical-stretch: 1;
+                        min-height: 280px;
+                        clip: true;
+                        if root.tree-tab == 0 : ScrollView {
+                            width: 100%;
+                            height: 100%;
+                            VerticalLayout {
+                                spacing: 4px;
+                                for n in root.tree-rows: Rectangle {
+                                    border-radius: 8px;
+                                    background: n.kind == "camera" && n.name == root.selected-camera ? Theme.card-hover : transparent;
+                                    border-width: n.kind == "camera" && n.name == root.selected-camera ? 1px : 0px;
+                                    border-color: Theme.line;
+                                    HorizontalLayout {
+                                        padding-left: (4px + n.depth * 10px); padding-right: 8px; padding-top: 7px; padding-bottom: 7px; spacing: 8px; alignment: center;
+                                        Text {
+                                            text: n.kind == "camera" ? "●" : n.kind == "group" ? "▾" : "▸";
+                                            color: n.kind != "camera" ? Theme.muted : (n.status == "OFF" || n.status == "off" ? Theme.red : Theme.green);
+                                            font-size: n.kind == "camera" ? 9px : 11px;
+                                        }
+                                        Text { text: n.name; color: Theme.text; font-weight: n.kind == "camera" ? 500 : 700; font-size: 13px; overflow: elide; }
+                                        Rectangle { horizontal-stretch: 1; }
+                                        if n.kind != "camera": Text { text: n.extra; color: Theme.muted; font-size: 11px; font-family: "Cascadia Mono"; }
+                                        if n.is-ptz: Text { text: "PTZ"; color: Theme.purple; font-size: 11px; font-weight: 600; }
+                                        if n.kind == "camera" && (n.status == "OFF" || n.status == "off"): Text { text: "OFF"; color: Theme.red; font-size: 11px; font-weight: 600; }
+                                    }
+                                    TouchArea {
+                                        mouse-cursor: n.kind == "camera" ? MouseCursor.pointer : MouseCursor.default;
+                                        clicked => {
+                                            if (n.kind == "camera") { root.assign-camera(-1, n.camera-id); }
+                                        }
+                                        pointer-event(ev) => {
+                                            if (n.kind == "camera" && ev.kind == PointerEventKind.down) {
+                                                root.drag-camera = n.camera-id;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if root.tree-tab == 1 : ScrollView {
+                            width: 100%;
+                            height: 100%;
+                            VerticalLayout {
+                                spacing: 6px;
+                                for v in root.views: Rectangle {
+                                    border-radius: 10px; background: Theme.card; border-width: 1px; border-color: Theme.line;
+                                    VerticalLayout {
+                                        padding: 10px;
+                                        Text { text: v.name; color: Theme.text; font-weight: 600; }
+                                        Text { text: v.summary; color: Theme.muted; font-size: 11px; }
+                                    }
+                                    TouchArea { clicked => { root.load-view(v.id); } }
+                                }
+                            }
+                        }
+                    }
+                    Rectangle { height: 1px; background: Theme.line; }
+                    HorizontalLayout {
+                        Text { text: "Recording · 14/15 ch"; color: Theme.muted; font-size: 11px; }
+                        Rectangle { horizontal-stretch: 1; }
+                        Text { text: "78%"; color: Theme.text; font-size: 11px; font-family: "Cascadia Mono"; }
+                    }
+                    Rectangle {
+                        height: 6px; border-radius: 99px; background: Theme.card-hover;
+                        Rectangle { width: 75%; height: 100%; border-radius: 99px; background: Theme.purple; }
+                    }
+                    Text { text: "hq-nvr01 · " + root.cameras.length + " cameras"; color: Theme.muted; font-size: 11px; font-family: "Cascadia Mono"; }
+                }
+            }
+
+            VerticalLayout {
+                horizontal-stretch: 1;
+                padding: 12px;
+                spacing: 10px;
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: center;
+                    GhostBtn { text: root.show-sidebar ? "«" : "»"; clicked => { root.show-sidebar = !root.show-sidebar; } }
+                    Text { text: "Monitor  ·  Live + Multi-Playback"; color: Theme.text; font-size: 18px; font-weight: 400; }
+                    Rectangle {
+                        border-radius: 99px; background: Theme.card; border-width: 1px; border-color: Theme.line;
+                        HorizontalLayout { padding-left: 10px; padding-right: 10px; padding-top: 3px; padding-bottom: 3px;
+                            Text { text: root.live-count + " Live · " + root.vod-count + " Playback"; color: Theme.muted; font-size: 11px; font-family: "Cascadia Mono"; }
+                        }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    Rectangle {
+                        border-radius: 8px; background: Theme.side; border-width: 1px; border-color: Theme.line;
+                        HorizontalLayout {
+                            padding: 4px; spacing: 4px; alignment: center;
+                            GhostBtn { text: "‹"; clicked => { if (root.wall-page > 1) { root.wall-page = root.wall-page - 1; } } }
+                            Text { text: root.wall-page + " / " + root.wall-pages; color: Theme.text; font-size: 11px; font-family: "Cascadia Mono"; vertical-alignment: center; }
+                            GhostBtn { text: "›"; clicked => { if (root.wall-page < root.wall-pages) { root.wall-page = root.wall-page + 1; } } }
+                        }
+                    }
+                    GhostBtn { text: "▦  " + root.layout-label; clicked => { root.show-layout-dialog = true; } }
+                    Rectangle {
+                        border-radius: 8px; background: Theme.side; border-width: 1px; border-color: Theme.line;
+                        HorizontalLayout {
+                            padding: 3px; spacing: 2px;
+                            TabChip { text: "Main"; active: true; clicked => { root.set-source(0, "main"); } }
+                            TabChip { text: "Sub"; active: false; clicked => { root.set-source(0, "sub"); } }
+                        }
+                    }
+                    GhostBtn { text: "▶ Sequence"; }
+                    Rectangle {
+                        border-radius: 8px; background: Theme.purple;
+                        HorizontalLayout { padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px;
+                            Text { text: "☆ Save View"; color: #242F4E; font-size: 12px; font-weight: 700; }
+                        }
+                        TouchArea { clicked => { root.save-view(); } }
+                    }
+                    GhostBtn { text: "PTZ Controls"; clicked => { root.show-ptz = !root.show-ptz; } }
+                }
+                GridView {
+                    vertical-stretch: 1;
+                    tiles: root.tiles;
+                    columns: root.layout-cols;
+                    rows: root.layout-rows;
+                    drag-camera <=> root.drag-camera;
+                    select-tile(i) => { root.select-tile(i); }
+                    drop-camera(tile, cam) => { root.assign-camera(tile, cam); }
+                    set-tile-mode(i, m) => { root.set-tile-mode(i, m); }
+                }
+            }
+            if root.show-ptz: Rectangle {
+                width: 260px;
+                background: Theme.side;
+                VerticalLayout {
+                    padding: 12px; spacing: 10px;
+                    HorizontalLayout {
+                        Text { text: "PTZ"; color: Theme.text; font-size: 13px; font-weight: 700; }
+                        Text { text: root.selected-camera; color: Theme.muted; font-size: 11px; font-family: "Cascadia Mono"; }
+                    }
+                    Rectangle {
+                        height: 148px;
+                        VerticalLayout {
+                            alignment: center;
+                            HorizontalLayout { alignment: center; spacing: 8px;
+                                PtzKey { label: "▲"; clicked => { root.ptz("up"); } }
+                            }
+                            HorizontalLayout { alignment: center; spacing: 8px;
+                                PtzKey { label: "◀"; clicked => { root.ptz("left"); } }
+                                PtzKey { label: "AUTO"; clicked => { root.ptz("home"); } }
+                                PtzKey { label: "▶"; clicked => { root.ptz("right"); } }
+                            }
+                            HorizontalLayout { alignment: center; spacing: 8px;
+                                PtzKey { label: "▼"; clicked => { root.ptz("down"); } }
+                            }
+                        }
+                    }
+                    HorizontalLayout { spacing: 6px;
+                        GhostBtn { text: "Zoom −"; clicked => { root.ptz("zoom-out"); } }
+                        GhostBtn { text: "Zoom +"; clicked => { root.ptz("zoom-in"); } }
+                    }
+                    Text { text: "Live events"; color: Theme.text; font-size: 13px; font-weight: 700; }
+                    Rectangle { vertical-stretch: 1; }
+                }
+            }
+        }
+        if root.show-layout-dialog: LayoutDialog {
+            x: 0; y: 0; width: 100%; height: 100%;
+            layouts: root.layouts;
+            custom-cols <=> root.custom-cols;
+            custom-rows <=> root.custom-rows;
+            close => { root.show-layout-dialog = false; }
+            set-layout(id) => { root.set-layout(id); }
+            apply-custom => { root.apply-custom-grid(); }
+        }
+}
+
+component PlaybackPage inherits Rectangle {
+    in-out property <string> camera;
+    in-out property <string> day;
+    callback load-playback;
+    HorizontalLayout {
+        padding: 12px; spacing: 12px;
+        VerticalLayout {
+            spacing: 8px;
+            HorizontalLayout {
+                Text { text: "Playback"; color: Theme.text; font-size: 18px; font-weight: 700; }
+                Rectangle { horizontal-stretch: 1; }
+            }
+            Text { text: "Camera  " + root.camera; color: Theme.muted; }
+            Field { title: "Recording day"; value <=> root.day; }
+            OutlineButton { text: "Load recording"; clicked => { root.load-playback(); } }
+            Rectangle { vertical-stretch: 1; border-radius: 10px; background: #16161E; border-width: 1px; border-color: Theme.line;
+                Text { text: "VOD  " + root.camera; color: Theme.muted; horizontal-alignment: center; vertical-alignment: center; }
+            }
+        }
+        Rectangle {
+            width: 220px; background: Theme.card; border-radius: 12px;
+            VerticalLayout {
+                padding: 12px; spacing: 8px;
+                Text { text: "Show on timeline"; color: Theme.text; font-weight: 600; }
+                Text { text: "VMS recording"; color: #EAB308; }
+                Text { text: "VMS detections"; color: Theme.purple; }
+                Text { text: "AI analysis"; color: Theme.pink; }
+                Text { text: "Critical alerts"; color: Theme.red; }
+            }
+        }
+    }
+}
+
+component AlertsPage inherits Rectangle {
+    in-out property <[AlertRow]> alerts;
+    in-out property <int> critical-count;
+    in-out property <int> warning-count;
+    in-out property <int> info-count;
+    in-out property <int> recovered-count;
+    in-out property <int> unread;
+    callback mark-alerts-read;
+    callback refresh-alerts;
+    VerticalLayout {
+        padding: 16px; spacing: 12px;
+        HorizontalLayout {
+            Text { text: "Alerts"; color: Theme.text; font-size: 20px; font-weight: 700; }
+            Text { text: root.unread + " unread"; color: Theme.pink; vertical-alignment: center; }
+            Rectangle { horizontal-stretch: 1; }
+            OutlineButton { text: "Refresh"; clicked => { root.refresh-alerts(); } }
+            PurpleBtn { text: "Mark all as read"; clicked => { root.mark-alerts-read(); } }
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            StatCard { label: "Critical"; value: root.critical-count; accent: Theme.red; }
+            StatCard { label: "Warning"; value: root.warning-count; accent: #F59E0B; }
+            StatCard { label: "Info"; value: root.info-count; accent: #38BDF8; }
+            StatCard { label: "Recovered"; value: root.recovered-count; accent: Theme.green; }
+        }
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalBox {
+                for a in root.alerts: Rectangle {
+                    border-radius: 10px; background: Theme.card; border-width: 1px;
+                    border-color: a.severity == "Critical" ? Theme.red : Theme.line;
+                    VerticalLayout {
+                        padding: 10px;
+                        Text { text: a.title + "  " + a.camera; color: Theme.text; font-weight: 600; }
+                        Text { text: a.message; color: Theme.muted; wrap: word-wrap; }
+                        Text { text: a.severity + " · " + a.time; color: Theme.muted; font-size: 11px; }
+                    }
+                }
+            }
+        }
+    }
+}
+
+component SitesPage inherits Rectangle {
+    in-out property <[SiteRow]> sites;
+    in-out property <bool> show-wizard;
+    callback logout-all;
+    callback focus-site(string);
+    VerticalLayout {
+        padding: 16px; spacing: 10px;
+        HorizontalLayout {
+            Text { text: "Sites"; color: Theme.text; font-size: 20px; font-weight: 700; }
+            Rectangle { horizontal-stretch: 1; }
+            PurpleBtn { text: "Add site"; clicked => { root.show-wizard = true; } }
+            OutlineButton { text: "Sign out all"; clicked => { root.logout-all(); } }
+        }
+        for s in root.sites: Rectangle {
+            border-radius: 12px; background: Theme.card; border-width: 1px; border-color: Theme.line;
+            HorizontalLayout {
+                padding: 12px;
+                VerticalLayout {
+                    Text { text: s.name; color: Theme.text; font-weight: 700; }
+                    Text { text: s.api-url + " · " + s.username; color: Theme.muted; font-size: 11px; }
+                }
+                Rectangle { horizontal-stretch: 1; }
+                Text { text: s.connected ? "Connected" : "Offline"; color: s.connected ? Theme.green : Theme.coral; vertical-alignment: center; }
+            }
+            TouchArea { clicked => { root.focus-site(s.id); } }
+        }
+    }
+}
+
+component MobileTabs inherits NavigationBar {
+    in-out property <int> page <=> self.current_index;
+    items: [
+        { icon: Icons.menu, selected_icon: Icons.menu, text: "Live", show_badge: false, badge: "" },
+        { icon: Icons.schedule, selected_icon: Icons.schedule, text: "Play", show_badge: false, badge: "" },
+        { icon: Icons.edit, selected_icon: Icons.edit, text: "Alerts", show_badge: false, badge: "" },
+        { icon: Icons.calendar_today, selected_icon: Icons.calendar_today, text: "Sites", show_badge: false, badge: "" },
+    ];
+}
+
+export component AppWindow inherits MaterialWindow {
+    title: "BitVivid VMS";
+    width: 1600px;
+    height: 920px;
+    default-font-family: "Segoe UI";
+    default-font-size: 13px;
+
+    in-out property <int> theme-id: 0;
+    in-out property <bool> dark-mode: true;
+
+    public function apply-theme() {
+        Palette.color-scheme = root.dark-mode ? ColorScheme.dark : ColorScheme.light;
+        if (root.theme-id == 1) {
+            MaterialPalette.schemes = BrandMaterial.royal;
+        } else if (root.theme-id == 2) {
+            MaterialPalette.schemes = BrandMaterial.ocean;
+        } else if (root.theme-id == 3) {
+            MaterialPalette.schemes = BrandMaterial.forest;
+        } else if (root.theme-id == 4) {
+            MaterialPalette.schemes = BrandMaterial.ember;
+        } else {
+            MaterialPalette.schemes = BrandMaterial.midnight;
+        }
+        Theme.green = #34D399;
+        Theme.bg = MaterialPalette.background;
+        Theme.chrome = MaterialPalette.surface-container;
+        Theme.side = MaterialPalette.surface-container-low;
+        Theme.card = MaterialPalette.surface-container;
+        Theme.card-hover = MaterialPalette.surface-container-high;
+        Theme.line = MaterialPalette.outline-variant;
+        Theme.text = MaterialPalette.on-surface;
+        Theme.muted = MaterialPalette.on-surface-variant;
+        Theme.purple = MaterialPalette.primary;
+        Theme.tile = MaterialPalette.surface-container-lowest;
+    }
+
+    init => { root.apply-theme(); }
+    changed theme-id => { root.apply-theme(); }
+    changed dark-mode => { root.apply-theme(); }
+
+    in-out property <int> page: 0;
+    in-out property <bool> is-mobile: false;
+    in-out property <string> status-text: "Add a site to get started.";
+    in-out property <string> user-name: "Sign in";
+    in-out property <int> unread: 0;
+    in-out property <string> layout-id: "2x2";
+    in-out property <string> layout-label: "2x2 · Fill";
+    in-out property <int> layout-cols: 2;
+    in-out property <int> layout-rows: 2;
+    in-out property <int> live-count: 0;
+    in-out property <int> vod-count: 0;
+    in-out property <string> aspect-id: "fill";
+    in-out property <bool> show-layout-dialog: false;
+    in-out property <bool> show-wizard: true;
+    in-out property <string> wizard-name: "HQ Plant";
+    in-out property <string> wizard-api: "https://vms.example.com";
+    in-out property <string> wizard-keycloak: "";
+    in-out property <string> wizard-realm: "XconnectedAuthentication";
+    in-out property <string> wizard-client: "vmsfe";
+    in-out property <string> wizard-user: "";
+    in-out property <string> wizard-pass: "";
+    in-out property <string> wizard-secret: "";
+    in-out property <string> search-query: "";
+    in-out property <string> selected-camera: "";
+    in-out property <int> selected-camera-id: 0;
+    in-out property <string> selected-site-id: "";
+    in-out property <int> selected-group-id: 0;
+    in-out property <bool> selected-is-ptz: false;
+    in-out property <string> playback-camera: "";
+    in-out property <string> playback-day: "2026-12-10";
+    in-out property <string> save-view-name: "Exam Room";
+    in-out property <int> custom-cols: 3;
+    in-out property <int> custom-rows: 3;
+    in-out property <[CameraRow]> cameras: [];
+    in-out property <[TileRow]> tiles: [];
+    in-out property <[AlertRow]> alerts: [];
+    in-out property <[SiteRow]> sites: [];
+    in-out property <[ViewRow]> views: [];
+    in-out property <[LayoutRow]> layouts: [];
+    in-out property <int> critical-count: 0;
+    in-out property <int> warning-count: 0;
+    in-out property <int> info-count: 0;
+    in-out property <int> recovered-count: 0;
+    in-out property <int> tree-tab: 0;
+    in-out property <[TreeRow]> tree-rows: [];
+    in-out property <int> tree-page: 0;
+    in-out property <int> tree-pages: 1;
+    in-out property <int> views-page: 0;
+    in-out property <int> views-pages: 1;
+
+    callback probe-api();
+    callback login();
+    callback logout-all();
+    callback refresh-tree();
+    callback assign-camera(int, int);
+    callback clear-grid();
+    callback all-live();
+    callback set-layout(string);
+    callback set-aspect(string);
+    callback apply-custom-grid();
+    callback save-view();
+    callback load-view(int);
+    callback ptz(string);
+    callback select-tile(int);
+    callback set-source(int, string);
+    callback open-playback(string, int, int);
+    callback load-playback();
+    callback mark-alerts-read();
+    callback refresh-alerts();
+    callback focus-site(string);
+    callback snapshot(int);
+    callback auto-layout();
+    callback set-tile-mode(int, string);
+    callback tree-page-delta(int);
+    callback views-page-delta(int);
+
+    VerticalLayout {
+            spacing: 0;
+            TopBar {
+                visible: !root.is-mobile;
+                height: root.is-mobile ? 0px : 56px;
+                user-name: root.user-name;
+                unread: root.unread;
+                sites: root.sites;
+                page <=> root.page;
+                theme-id <=> root.theme-id;
+                dark-mode <=> root.dark-mode;
+                focus-site(id) => { root.focus-site(id); }
+            }
+            MobileTop {
+                visible: root.is-mobile;
+                height: root.is-mobile ? 48px : 0px;
+                user-name: root.user-name;
+                unread: root.unread;
+            }
+
+            HorizontalLayout {
+                vertical-stretch: 1;
+                spacing: 0;
+                AppNav {
+                    visible: !root.is-mobile;
+                    page <=> root.page;
+                    unread: root.unread;
+                }
+                Rectangle {
+                    horizontal-stretch: 1;
+                    background: Theme.bg;
+                    WizardPage {
+                        x: 0; y: 0; width: 100%; height: 100%;
+                        visible: root.show-wizard;
+                        name <=> root.wizard-name;
+                        api <=> root.wizard-api;
+                        keycloak <=> root.wizard-keycloak;
+                        realm <=> root.wizard-realm;
+                        client <=> root.wizard-client;
+                        user <=> root.wizard-user;
+                        pass <=> root.wizard-pass;
+                        secret <=> root.wizard-secret;
+                        status-text: root.status-text;
+                        probe-api => { root.probe-api(); }
+                        login => { root.login(); }
+                    }
+                    LivePage {
+                        x: 0; y: 0; width: parent.width; height: parent.height;
+                        visible: !root.show-wizard && (root.page == 0 || root.page == 1);
+                        is-mobile: root.is-mobile;
+                        layout-cols: root.layout-cols;
+                        layout-rows: root.layout-rows;
+                        live-count: root.live-count;
+                        vod-count: root.vod-count;
+                        layout-label: root.layout-label;
+                        search-query <=> root.search-query;
+                        cameras: root.cameras;
+                        tree-rows: root.tree-rows;
+                        tiles: root.tiles;
+                        views: root.views;
+                        tree-tab <=> root.tree-tab;
+                        tree-page: root.tree-page;
+                        tree-pages: root.tree-pages;
+                        views-page: root.views-page;
+                        views-pages: root.views-pages;
+                        selected-camera: root.selected-camera;
+                        selected-is-ptz: root.selected-is-ptz;
+                        show-layout-dialog <=> root.show-layout-dialog;
+                        layouts: root.layouts;
+                        custom-cols <=> root.custom-cols;
+                        custom-rows <=> root.custom-rows;
+                        playback-day: root.playback-day;
+                        clear-grid => { root.clear-grid(); }
+                        all-live => { root.all-live(); }
+                        auto-layout => { root.auto-layout(); }
+                        save-view => { root.save-view(); }
+                        load-view(id) => { root.load-view(id); }
+                        assign-camera(tile, cam) => { root.assign-camera(tile, cam); }
+                        select-tile(i) => { root.select-tile(i); }
+                        ptz(a) => { root.ptz(a); }
+                        set-layout(id) => { root.set-layout(id); }
+                        apply-custom-grid => { root.apply-custom-grid(); }
+                        set-source(i, s) => { root.set-source(i, s); }
+                        set-tile-mode(i, m) => { root.set-tile-mode(i, m); }
+                        open-playback(n, id, g) => { root.open-playback(n, id, g); }
+                        refresh-tree => { root.refresh-tree(); }
+                        tree-page-delta(d) => { root.tree-page-delta(d); }
+                        views-page-delta(d) => { root.views-page-delta(d); }
+                    }
+                    PlaybackPage {
+                        x: 0; y: 0; width: 100%; height: 100%;
+                        visible: false;
+                        camera: root.playback-camera;
+                        day <=> root.playback-day;
+                        load-playback => { root.load-playback(); }
+                    }
+                    AlertsPage {
+                        x: 0; y: 0; width: 100%; height: 100%;
+                        visible: !root.show-wizard && root.page == 2;
+                        alerts: root.alerts;
+                        critical-count: root.critical-count;
+                        warning-count: root.warning-count;
+                        info-count: root.info-count;
+                        recovered-count: root.recovered-count;
+                        unread: root.unread;
+                        mark-alerts-read => { root.mark-alerts-read(); }
+                        refresh-alerts => { root.refresh-alerts(); }
+                    }
+                    SitesPage {
+                        x: 0; y: 0; width: 100%; height: 100%;
+                        visible: !root.show-wizard && root.page == 3;
+                        sites: root.sites;
+                        show-wizard <=> root.show-wizard;
+                        logout-all => { root.logout-all(); }
+                        focus-site(id) => { root.focus-site(id); }
+                    }
+                }
+            }
+
+            MobileTabs {
+                visible: root.is-mobile && !root.show-wizard;
+                height: root.is-mobile && !root.show-wizard ? 56px : 0px;
+                page <=> root.page;
+            }
+
+            TimelineBar {
+                visible: !root.show-wizard && !root.is-mobile;
+                height: root.show-wizard || root.is-mobile ? 0px : 72px;
+                day: root.playback-day;
+            }
+    }
+}

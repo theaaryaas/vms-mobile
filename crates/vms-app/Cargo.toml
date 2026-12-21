@@ -1,0 +1,50 @@
+[package]
+name = "vms-app"
+version.workspace = true
+edition.workspace = true
+default-run = "bitvivid-vms"
+
+[[bin]]
+name = "bitvivid-vms"
+path = "src/main.rs"
+
+[lib]
+name = "vms_app"
+path = "src/lib.rs"
+crate-type = ["lib", "cdylib"]
+
+[features]
+default = ["desktop"]
+desktop = []
+mobile = []
+
+[dependencies]
+slint.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+reqwest.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+image.workspace = true
+vms-sites.workspace = true
+vms-auth.workspace = true
+vms-api.workspace = true
+vms-layout.workspace = true
+vms-player.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+slint = { version = "1.19", features = ["backend-android-activity-06"] }
+
+[build-dependencies]
+slint-build.workspace = true
+
+[package.metadata.android]
+package = "com.bitvivid.vmsclient"
+label = "BitVivid VMS"
+min_sdk_version = 26
+
+[[package.metadata.android.application.activity]]
+name = "android.app.NativeActivity"

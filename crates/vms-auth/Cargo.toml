@@ -1,0 +1,12 @@
+[package]
+name = "vms-auth"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+reqwest.workspace = true
+url.workspace = true
+vms-sites.workspace = true

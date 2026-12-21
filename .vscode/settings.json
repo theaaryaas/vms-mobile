@@ -1,0 +1,6 @@
+{
+    "cmake.sourceDirectory": "C:/WORK/FLUTTER/vms-native-client-desktop/apps/bitvivid_vms/windows",
+    "terminal.integrated.env.windows": {
+        "PATH": "C:\\Program Files\\GitHub CLI;${env:PATH}"
+    }
+}

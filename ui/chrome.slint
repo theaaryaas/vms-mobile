@@ -1,0 +1,137 @@
+import { Theme } from "theme.slint";
+
+export component GhostBtn inherits Rectangle {
+    in-out property <string> text;
+    in-out property <bool> active;
+    callback clicked;
+    border-radius: 8px;
+    background: root.active ? Theme.card-hover : Theme.card;
+    border-width: 1px;
+    border-color: Theme.line;
+    HorizontalLayout {
+        padding-left: 10px; padding-right: 10px; padding-top: 5px; padding-bottom: 5px;
+        Text { text: root.text; color: Theme.text; font-size: 12px; font-weight: 600; }
+    }
+    TouchArea { clicked => { root.clicked(); } }
+}
+
+export component Pill inherits Rectangle {
+    in-out property <string> text;
+    in-out property <color> fill: Theme.green;
+    in-out property <color> ink: #052E16;
+    border-radius: 99px;
+    background: root.fill;
+    HorizontalLayout {
+        padding-left: 8px; padding-right: 8px; padding-top: 2px; padding-bottom: 2px;
+        Text { text: root.text; color: root.ink; font-size: 10px; font-weight: 700; }
+    }
+}
+
+export component ThemeDot inherits Rectangle {
+    in-out property <string> label;
+    in-out property <color> swatch;
+    in-out property <bool> active;
+    callback clicked;
+    border-radius: 8px;
+    background: root.active ? Theme.card-hover : transparent;
+    border-width: root.active ? 1px : 0px;
+    border-color: Theme.purple;
+    HorizontalLayout {
+        padding-left: 6px; padding-right: 6px; padding-top: 4px; padding-bottom: 4px;
+        spacing: 6px;
+        alignment: center;
+        Rectangle {
+            width: 8px; height: 8px; border-radius: 99px; background: root.swatch;
+        }
+        Text { text: root.label; color: root.active ? Theme.text : Theme.muted; font-size: 11px; font-weight: 600; }
+    }
+    TouchArea { clicked => { root.clicked(); } }
+}
+
+export component NavItem inherits Rectangle {
+    in-out property <string> glyph;
+    in-out property <string> caption;
+    in-out property <bool> active;
+    in-out property <int> badge: 0;
+    callback clicked;
+    width: 80px;
+    min-height: 56px;
+    border-radius: 12px;
+    background: root.active ? Theme.purple : transparent;
+    VerticalLayout {
+        padding: 8px; spacing: 4px; alignment: center;
+        Text { text: root.glyph; color: root.active ? #242F4E : Theme.muted; font-size: 16px; horizontal-alignment: center; }
+        Text { text: root.caption; color: root.active ? #242F4E : Theme.muted; font-size: 10px; font-weight: 600; horizontal-alignment: center; }
+    }
+    if root.badge > 0: Rectangle {
+        x: parent.width - 20px; y: 6px; width: 16px; height: 16px; border-radius: 99px; background: #93000A;
+        Text { text: root.badge; color: #FFDAD6; font-size: 9px; horizontal-alignment: center; vertical-alignment: center; }
+    }
+    TouchArea { clicked => { root.clicked(); } }
+}
+
+export component HudIcon inherits Rectangle {
+    in-out property <string> glyph;
+    callback clicked;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: #192123e6; border-width: 1px; border-color: Theme.line;
+    Text { text: root.glyph; color: Theme.text; font-size: 12px; horizontal-alignment: center; vertical-alignment: center; }
+    TouchArea { clicked => { root.clicked(); } }
+}
+
+export component TimelineBar inherits Rectangle {
+    in-out property <string> day;
+    height: 96px;
+    background: Theme.side;
+    VerticalLayout {
+        padding-left: 16px; padding-right: 16px; padding-top: 10px; padding-bottom: 8px; spacing: 6px;
+        HorizontalLayout {
+            spacing: 8px; alignment: center;
+            GhostBtn { text: "−10s"; }
+            Rectangle {
+                width: 32px; height: 32px; border-radius: 8px; background: Theme.purple;
+                Text { text: "❚❚"; color: #242F4E; horizontal-alignment: center; vertical-alignment: center; font-size: 11px; font-weight: 700; }
+            }
+            GhostBtn { text: "+10s"; }
+            GhostBtn { text: "1x"; active: true; }
+            GhostBtn { text: "2x"; }
+            GhostBtn { text: "4x"; }
+            Rectangle { horizontal-stretch: 1; }
+            Text { text: "★ 2 Bookmarks"; color: #FBBF24; font-size: 12px; font-weight: 600; }
+            Text { text: root.day; color: Theme.text; font-size: 12px; font-family: "Cascadia Mono"; }
+            Text { text: "02:14:08"; color: Theme.muted; font-size: 12px; font-family: "Cascadia Mono"; }
+            Rectangle {
+                border-radius: 99px; background: #364B63;
+                HorizontalLayout { padding-left: 10px; padding-right: 10px; padding-top: 4px; padding-bottom: 4px;
+                    Text { text: "Sync On"; color: #A5BAD7; font-size: 11px; font-weight: 600; }
+                }
+            }
+        }
+        HorizontalLayout {
+            Text { text: "00:00"; color: Theme.muted; font-size: 10px; font-family: "Cascadia Mono"; }
+            Rectangle { horizontal-stretch: 1; }
+            Text { text: "01:00"; color: Theme.muted; font-size: 10px; font-family: "Cascadia Mono"; }
+            Rectangle { horizontal-stretch: 1; }
+            Text { text: "02:00"; color: Theme.muted; font-size: 10px; font-family: "Cascadia Mono"; }
+            Rectangle { horizontal-stretch: 1; }
+            Text { text: "03:00"; color: Theme.muted; font-size: 10px; font-family: "Cascadia Mono"; }
+            Rectangle { horizontal-stretch: 1; }
+            Text { text: "04:00"; color: Theme.muted; font-size: 10px; font-family: "Cascadia Mono"; }
+        }
+        Rectangle {
+            height: 24px; border-radius: 6px; background: Theme.tile; border-width: 1px; border-color: Theme.line;
+            VerticalLayout {
+                padding: 5px; spacing: 4px;
+                Rectangle { height: 5px; border-radius: 99px; background: Theme.card-hover;
+                    Rectangle { width: 75%; height: 100%; border-radius: 99px; background: #B3C8E5; }
+                }
+                Rectangle { height: 5px; border-radius: 99px; background: Theme.card-hover;
+                    Rectangle { width: 66%; height: 100%; border-radius: 99px; background: Theme.purple; }
+                }
+            }
+            Rectangle { x: parent.width * 29%; y: 2px; width: 6px; height: 6px; border-radius: 99px; background: #FBBF24; }
+            Rectangle { x: parent.width * 52%; y: 2px; width: 6px; height: 6px; border-radius: 99px; background: #FBBF24; }
+            Rectangle { x: parent.width * 56%; width: 2px; height: 100%; background: Theme.text; }
+        }
+    }
+}

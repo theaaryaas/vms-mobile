@@ -1,0 +1,13 @@
+/target
+**/*.rs.bk
+.DS_Store
+.env
+*.pdb
+dist/
+packaging/windows/payload/
+**/.dart_tool/
+**/build/
+**/ephemeral/
+third_party/slint-tmp/
+vms-admin-8.90.0-api-list.xlsx
+apps/bitvivid_vms/assets/github_defines.json

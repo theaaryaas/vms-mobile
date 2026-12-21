@@ -1,0 +1,186 @@
+import { MaterialScheme, MaterialSchemes } from "@material";
+
+export global BrandMaterial {
+    // Tokens from BitVivid Monitor Live Wall V2 (Midnight)
+    out property <MaterialScheme> midnight-dark: {
+        primary: #BAC6EC, surfaceTint: #BAC6EC, onPrimary: #242F4E, primaryContainer: #051230, onPrimaryContainer: #727DA1,
+        secondary: #B3C8E5, onSecondary: #1D3249, secondaryContainer: #364B63, onSecondaryContainer: #A5BAD7,
+        tertiary: #F4BA9D, onTertiary: #4B2713, tertiaryContainer: #270B00, onTertiaryContainer: #A4735A,
+        error: #FFB4AB, onError: #690005, errorContainer: #93000A, onErrorContainer: #FFDAD6,
+        background: #0C1516, onBackground: #DBE4E6, surface: #0C1516, onSurface: #DBE4E6,
+        surfaceVariant: #45464E, onSurfaceVariant: #C6C6CE, outline: #8F9098, outlineVariant: #45464E,
+        shadow: #000000, scrim: #000000, inverseSurface: #DBE4E6, inverseOnSurface: #293234, inversePrimary: #525E7F,
+        primaryFixed: #BAC6EC, onPrimaryFixed: #242F4E, primaryFixedDim: #BAC6EC, onPrimaryFixedVariant: #525E7F,
+        secondaryFixed: #B3C8E5, onSecondaryFixed: #1D3249, secondaryFixedDim: #B3C8E5, onSecondaryFixedVariant: #364B63,
+        tertiaryFixed: #F4BA9D, onTertiaryFixed: #4B2713, tertiaryFixedDim: #F4BA9D, onTertiaryFixedVariant: #A4735A,
+        surfaceDim: #0C1516, surfaceBright: #323B3C, surfaceContainerLowest: #071011, surfaceContainerLow: #151D1F,
+        surfaceContainer: #192123, surfaceContainerHigh: #232B2D, surfaceContainerHighest: #2E3638,
+    };
+    out property <MaterialScheme> midnight-light: {
+        primary: #525E7F, surfaceTint: #525E7F, onPrimary: #FFFFFF, primaryContainer: #CCE1FF, onPrimaryContainer: #0E1A38,
+        secondary: #4C6079, onSecondary: #FFFFFF, secondaryContainer: #CCE1FF, onSecondaryContainer: #50647D,
+        tertiary: #AA785F, onTertiary: #FFFFFF, tertiaryContainer: #FFDCC8, onTertiaryContainer: #311303,
+        error: #BA1A1A, onError: #FFFFFF, errorContainer: #FFDAD6, onErrorContainer: #93000A,
+        background: #F2FBFD, onBackground: #151D1F, surface: #F2FBFD, onSurface: #151D1F,
+        surfaceVariant: #E2E2EB, onSurfaceVariant: #45464E, outline: #76777E, outlineVariant: #C6C6CE,
+        shadow: #000000, scrim: #000000, inverseSurface: #293234, inverseOnSurface: #E9F2F4, inversePrimary: #BAC6EC,
+        primaryFixed: #CCE1FF, onPrimaryFixed: #0E1A38, primaryFixedDim: #BAC6EC, onPrimaryFixedVariant: #525E7F,
+        secondaryFixed: #CCE1FF, onSecondaryFixed: #1D3249, secondaryFixedDim: #B3C8E5, onSecondaryFixedVariant: #4C6079,
+        tertiaryFixed: #FFDCC8, onTertiaryFixed: #311303, tertiaryFixedDim: #F4BA9D, onTertiaryFixedVariant: #AA785F,
+        surfaceDim: #D3DCDE, surfaceBright: #F2FBFD, surfaceContainerLowest: #FFFFFF, surfaceContainerLow: #ECF5F7,
+        surfaceContainer: #E7EFF1, surfaceContainerHigh: #E1EAEC, surfaceContainerHighest: #DBE4E6,
+    };
+
+    out property <MaterialScheme> royal-dark: {
+        primary: #B794FF, surfaceTint: #B794FF, onPrimary: #1A0038, primaryContainer: #7C1AFD, onPrimaryContainer: #F4F1FF,
+        secondary: #D4A8E8, onSecondary: #2A0A32, secondaryContainer: #6B1A7A, onSecondaryContainer: #F8D8FF,
+        tertiary: #F07178, onTertiary: #3A0A0C, tertiaryContainer: #8B2A30, onTertiaryContainer: #FFD8DA,
+        error: #FFB4AB, onError: #690005, errorContainer: #93000A, onErrorContainer: #FFDAD6,
+        background: #0B0B10, onBackground: #F4F1FF, surface: #0E0E16, onSurface: #F4F1FF,
+        surfaceVariant: #2A2438, onSurfaceVariant: #C8C0D8, outline: #6B5A88, outlineVariant: #3B2A5C,
+        shadow: #000000, scrim: #000000, inverseSurface: #E8E0F4, inverseOnSurface: #1C1628, inversePrimary: #7C1AFD,
+        primaryFixed: #E9DDFF, onPrimaryFixed: #1A0038, primaryFixedDim: #B794FF, onPrimaryFixedVariant: #5A10C8,
+        secondaryFixed: #F8D8FF, onSecondaryFixed: #2A0A32, secondaryFixedDim: #D4A8E8, onSecondaryFixedVariant: #6B1A7A,
+        tertiaryFixed: #FFD8DA, onTertiaryFixed: #3A0A0C, tertiaryFixedDim: #F07178, onTertiaryFixedVariant: #8B2A30,
+        surfaceDim: #0B0B10, surfaceBright: #2A2438, surfaceContainerLowest: #08080C, surfaceContainerLow: #121218,
+        surfaceContainer: #1A1A22, surfaceContainerHigh: #22222C, surfaceContainerHighest: #2A2A36,
+    };
+    out property <MaterialScheme> royal-light: {
+        primary: #7C1AFD, surfaceTint: #7C1AFD, onPrimary: #FFFFFF, primaryContainer: #E9DDFF, onPrimaryContainer: #1A0038,
+        secondary: #6B1A7A, onSecondary: #FFFFFF, secondaryContainer: #F8D8FF, onSecondaryContainer: #2A0A32,
+        tertiary: #B4232C, onTertiary: #FFFFFF, tertiaryContainer: #FFD8DA, onTertiaryContainer: #3A0A0C,
+        error: #BA1A1A, onError: #FFFFFF, errorContainer: #FFDAD6, onErrorContainer: #410002,
+        background: #F7F3FF, onBackground: #1A1624, surface: #FBF8FF, onSurface: #1A1624,
+        surfaceVariant: #E8DFF6, onSurfaceVariant: #4A4260, outline: #7A7090, outlineVariant: #D4C8E8,
+        shadow: #000000, scrim: #000000, inverseSurface: #2A2438, inverseOnSurface: #F4F1FF, inversePrimary: #B794FF,
+        primaryFixed: #E9DDFF, onPrimaryFixed: #1A0038, primaryFixedDim: #B794FF, onPrimaryFixedVariant: #5A10C8,
+        secondaryFixed: #F8D8FF, onSecondaryFixed: #2A0A32, secondaryFixedDim: #D4A8E8, onSecondaryFixedVariant: #6B1A7A,
+        tertiaryFixed: #FFD8DA, onTertiaryFixed: #3A0A0C, tertiaryFixedDim: #F07178, onTertiaryFixedVariant: #8B2A30,
+        surfaceDim: #DED6EC, surfaceBright: #FBF8FF, surfaceContainerLowest: #FFFFFF, surfaceContainerLow: #F3EEFA,
+        surfaceContainer: #EDE6F6, surfaceContainerHigh: #E6DEF0, surfaceContainerHighest: #DFD6EA,
+    };
+
+    out property <MaterialScheme> ocean-dark: {
+        primary: #7EC8FF, surfaceTint: #7EC8FF, onPrimary: #00344F, primaryContainer: #0B6BA8, onPrimaryContainer: #D4EEFF,
+        secondary: #9CD2C8, onSecondary: #003730, secondaryContainer: #1F5B53, onSecondaryContainer: #C8F0E8,
+        tertiary: #F0C070, onTertiary: #3A2800, tertiaryContainer: #6B4E10, onTertiaryContainer: #FFE8B8,
+        error: #FFB4AB, onError: #690005, errorContainer: #93000A, onErrorContainer: #FFDAD6,
+        background: #071018, onBackground: #DCE8F0, surface: #0B1520, onSurface: #DCE8F0,
+        surfaceVariant: #1C3344, onSurfaceVariant: #B0C8D6, outline: #5A7384, outlineVariant: #243848,
+        shadow: #000000, scrim: #000000, inverseSurface: #DCE8F0, inverseOnSurface: #15202A, inversePrimary: #0B6BA8,
+        primaryFixed: #D4EEFF, onPrimaryFixed: #001E30, primaryFixedDim: #7EC8FF, onPrimaryFixedVariant: #0B6BA8,
+        secondaryFixed: #C8F0E8, onSecondaryFixed: #00201C, secondaryFixedDim: #9CD2C8, onSecondaryFixedVariant: #1F5B53,
+        tertiaryFixed: #FFE8B8, onTertiaryFixed: #261A00, tertiaryFixedDim: #F0C070, onTertiaryFixedVariant: #6B4E10,
+        surfaceDim: #071018, surfaceBright: #243848, surfaceContainerLowest: #050C12, surfaceContainerLow: #101C28,
+        surfaceContainer: #152430, surfaceContainerHigh: #1C2E3C, surfaceContainerHighest: #243848,
+    };
+    out property <MaterialScheme> ocean-light: {
+        primary: #0B6BA8, surfaceTint: #0B6BA8, onPrimary: #FFFFFF, primaryContainer: #D4EEFF, onPrimaryContainer: #001E30,
+        secondary: #1F5B53, onSecondary: #FFFFFF, secondaryContainer: #C8F0E8, onSecondaryContainer: #00201C,
+        tertiary: #6B4E10, onTertiary: #FFFFFF, tertiaryContainer: #FFE8B8, onTertiaryContainer: #261A00,
+        error: #BA1A1A, onError: #FFFFFF, errorContainer: #FFDAD6, onErrorContainer: #410002,
+        background: #F3F8FC, onBackground: #0E1A22, surface: #F7FBFE, onSurface: #0E1A22,
+        surfaceVariant: #D4E6F0, onSurfaceVariant: #3A5160, outline: #6A8190, outlineVariant: #C0D4E0,
+        shadow: #000000, scrim: #000000, inverseSurface: #1C2E3C, inverseOnSurface: #E8F2F8, inversePrimary: #7EC8FF,
+        primaryFixed: #D4EEFF, onPrimaryFixed: #001E30, primaryFixedDim: #7EC8FF, onPrimaryFixedVariant: #0B6BA8,
+        secondaryFixed: #C8F0E8, onSecondaryFixed: #00201C, secondaryFixedDim: #9CD2C8, onSecondaryFixedVariant: #1F5B53,
+        tertiaryFixed: #FFE8B8, onTertiaryFixed: #261A00, tertiaryFixedDim: #F0C070, onTertiaryFixedVariant: #6B4E10,
+        surfaceDim: #D0DCE6, surfaceBright: #F7FBFE, surfaceContainerLowest: #FFFFFF, surfaceContainerLow: #ECF3F8,
+        surfaceContainer: #E4EEF4, surfaceContainerHigh: #DCE8F0, surfaceContainerHighest: #D4E2EC,
+    };
+
+    out property <MaterialScheme> forest-dark: {
+        primary: #8FDBA8, surfaceTint: #8FDBA8, onPrimary: #00391C, primaryContainer: #1B7A45, onPrimaryContainer: #C8F5D4,
+        secondary: #C4C99A, onSecondary: #2E3310, secondaryContainer: #4A5028, onSecondaryContainer: #E0E6B8,
+        tertiary: #8EC8E8, onTertiary: #00344A, tertiaryContainer: #1F5A72, onTertiaryContainer: #C8E8F8,
+        error: #FFB4AB, onError: #690005, errorContainer: #93000A, onErrorContainer: #FFDAD6,
+        background: #0C120E, onBackground: #E0E8E0, surface: #101610, onSurface: #E0E8E0,
+        surfaceVariant: #243028, onSurfaceVariant: #C0D0C4, outline: #5A6A5E, outlineVariant: #2A382E,
+        shadow: #000000, scrim: #000000, inverseSurface: #E0E8E0, inverseOnSurface: #1A221C, inversePrimary: #1B7A45,
+        primaryFixed: #C8F5D4, onPrimaryFixed: #002110, primaryFixedDim: #8FDBA8, onPrimaryFixedVariant: #1B7A45,
+        secondaryFixed: #E0E6B8, onSecondaryFixed: #1A1E08, secondaryFixedDim: #C4C99A, onSecondaryFixedVariant: #4A5028,
+        tertiaryFixed: #C8E8F8, onTertiaryFixed: #001E2C, tertiaryFixedDim: #8EC8E8, onTertiaryFixedVariant: #1F5A72,
+        surfaceDim: #0C120E, surfaceBright: #2A382E, surfaceContainerLowest: #080C08, surfaceContainerLow: #141C16,
+        surfaceContainer: #1A241C, surfaceContainerHigh: #222E24, surfaceContainerHighest: #2A382E,
+    };
+    out property <MaterialScheme> forest-light: {
+        primary: #1B7A45, surfaceTint: #1B7A45, onPrimary: #FFFFFF, primaryContainer: #C8F5D4, onPrimaryContainer: #002110,
+        secondary: #4A5028, onSecondary: #FFFFFF, secondaryContainer: #E0E6B8, onSecondaryContainer: #1A1E08,
+        tertiary: #1F5A72, onTertiary: #FFFFFF, tertiaryContainer: #C8E8F8, onTertiaryContainer: #001E2C,
+        error: #BA1A1A, onError: #FFFFFF, errorContainer: #FFDAD6, onErrorContainer: #410002,
+        background: #F3F8F4, onBackground: #141C16, surface: #F7FBF7, onSurface: #141C16,
+        surfaceVariant: #D4E4D8, onSurfaceVariant: #3A4A3E, outline: #6A7A6E, outlineVariant: #C0D4C6,
+        shadow: #000000, scrim: #000000, inverseSurface: #222E24, inverseOnSurface: #E8F0E8, inversePrimary: #8FDBA8,
+        primaryFixed: #C8F5D4, onPrimaryFixed: #002110, primaryFixedDim: #8FDBA8, onPrimaryFixedVariant: #1B7A45,
+        secondaryFixed: #E0E6B8, onSecondaryFixed: #1A1E08, secondaryFixedDim: #C4C99A, onSecondaryFixedVariant: #4A5028,
+        tertiaryFixed: #C8E8F8, onTertiaryFixed: #001E2C, tertiaryFixedDim: #8EC8E8, onTertiaryFixedVariant: #1F5A72,
+        surfaceDim: #D0DCD2, surfaceBright: #F7FBF7, surfaceContainerLowest: #FFFFFF, surfaceContainerLow: #ECF4EC,
+        surfaceContainer: #E4EEE4, surfaceContainerHigh: #DCE8DC, surfaceContainerHighest: #D4E2D4,
+    };
+
+    out property <MaterialScheme> ember-dark: {
+        primary: #FFB59A, surfaceTint: #FFB59A, onPrimary: #5A1800, primaryContainer: #C44A1A, onPrimaryContainer: #FFEDE4,
+        secondary: #E8C48A, onSecondary: #3A2A10, secondaryContainer: #5C4420, onSecondaryContainer: #FFE8C4,
+        tertiary: #E8A0B0, onTertiary: #4A1524, tertiaryContainer: #6B3040, onTertiaryContainer: #FFD8E0,
+        error: #FFB4AB, onError: #690005, errorContainer: #93000A, onErrorContainer: #FFDAD6,
+        background: #140E0C, onBackground: #F4E8E0, surface: #1A1210, onSurface: #F4E8E0,
+        surfaceVariant: #3A2A24, onSurfaceVariant: #D8C4B8, outline: #7A6458, outlineVariant: #3A2C26,
+        shadow: #000000, scrim: #000000, inverseSurface: #F4E8E0, inverseOnSurface: #241816, inversePrimary: #C44A1A,
+        primaryFixed: #FFEDE4, onPrimaryFixed: #3A0E00, primaryFixedDim: #FFB59A, onPrimaryFixedVariant: #C44A1A,
+        secondaryFixed: #FFE8C4, onSecondaryFixed: #241808, secondaryFixedDim: #E8C48A, onSecondaryFixedVariant: #5C4420,
+        tertiaryFixed: #FFD8E0, onTertiaryFixed: #2A0A14, tertiaryFixedDim: #E8A0B0, onTertiaryFixedVariant: #6B3040,
+        surfaceDim: #140E0C, surfaceBright: #3A2C26, surfaceContainerLowest: #0E0A08, surfaceContainerLow: #1C1412,
+        surfaceContainer: #241C18, surfaceContainerHigh: #2E2420, surfaceContainerHighest: #3A2C26,
+    };
+    out property <MaterialScheme> ember-light: {
+        primary: #C44A1A, surfaceTint: #C44A1A, onPrimary: #FFFFFF, primaryContainer: #FFEDE4, onPrimaryContainer: #3A0E00,
+        secondary: #5C4420, onSecondary: #FFFFFF, secondaryContainer: #FFE8C4, onSecondaryContainer: #241808,
+        tertiary: #8B3048, onTertiary: #FFFFFF, tertiaryContainer: #FFD8E0, onTertiaryContainer: #2A0A14,
+        error: #BA1A1A, onError: #FFFFFF, errorContainer: #FFDAD6, onErrorContainer: #410002,
+        background: #FFF6F2, onBackground: #241816, surface: #FFF9F6, onSurface: #241816,
+        surfaceVariant: #F0DCD4, onSurfaceVariant: #5A443C, outline: #8A7068, outlineVariant: #E0CCC4,
+        shadow: #000000, scrim: #000000, inverseSurface: #2E2420, inverseOnSurface: #FFF0EA, inversePrimary: #FFB59A,
+        primaryFixed: #FFEDE4, onPrimaryFixed: #3A0E00, primaryFixedDim: #FFB59A, onPrimaryFixedVariant: #C44A1A,
+        secondaryFixed: #FFE8C4, onSecondaryFixed: #241808, secondaryFixedDim: #E8C48A, onSecondaryFixedVariant: #5C4420,
+        tertiaryFixed: #FFD8E0, onTertiaryFixed: #2A0A14, tertiaryFixedDim: #E8A0B0, onTertiaryFixedVariant: #6B3040,
+        surfaceDim: #E8D8D0, surfaceBright: #FFF9F6, surfaceContainerLowest: #FFFFFF, surfaceContainerLow: #FFF0EA,
+        surfaceContainer: #F8E8E0, surfaceContainerHigh: #F0E0D8, surfaceContainerHighest: #E8D8D0,
+    };
+
+    out property <MaterialScheme> graphite-dark: {
+        primary: #C8C8D0, surfaceTint: #C8C8D0, onPrimary: #2A2A30, primaryContainer: #4A4A54, onPrimaryContainer: #E8E8F0,
+        secondary: #B0B8C8, onSecondary: #1C2430, secondaryContainer: #3A4454, onSecondaryContainer: #D8E0EC,
+        tertiary: #A8C8C0, onTertiary: #1A3030, tertiaryContainer: #3A5450, onTertiaryContainer: #D0E8E4,
+        error: #FFB4AB, onError: #690005, errorContainer: #93000A, onErrorContainer: #FFDAD6,
+        background: #101012, onBackground: #E4E4E8, surface: #141416, onSurface: #E4E4E8,
+        surfaceVariant: #2C2C32, onSurfaceVariant: #C4C4CC, outline: #6A6A74, outlineVariant: #323238,
+        shadow: #000000, scrim: #000000, inverseSurface: #E4E4E8, inverseOnSurface: #1C1C20, inversePrimary: #4A4A54,
+        primaryFixed: #E8E8F0, onPrimaryFixed: #1A1A1E, primaryFixedDim: #C8C8D0, onPrimaryFixedVariant: #4A4A54,
+        secondaryFixed: #D8E0EC, onSecondaryFixed: #101820, secondaryFixedDim: #B0B8C8, onSecondaryFixedVariant: #3A4454,
+        tertiaryFixed: #D0E8E4, onTertiaryFixed: #0C1C1C, tertiaryFixedDim: #A8C8C0, onTertiaryFixedVariant: #3A5450,
+        surfaceDim: #101012, surfaceBright: #323238, surfaceContainerLowest: #0C0C0E, surfaceContainerLow: #18181A,
+        surfaceContainer: #1E1E22, surfaceContainerHigh: #26262A, surfaceContainerHighest: #323238,
+    };
+    out property <MaterialScheme> graphite-light: {
+        primary: #3A3A44, surfaceTint: #3A3A44, onPrimary: #FFFFFF, primaryContainer: #E8E8F0, onPrimaryContainer: #1A1A1E,
+        secondary: #3A4454, onSecondary: #FFFFFF, secondaryContainer: #D8E0EC, onSecondaryContainer: #101820,
+        tertiary: #3A5450, onTertiary: #FFFFFF, tertiaryContainer: #D0E8E4, onTertiaryContainer: #0C1C1C,
+        error: #BA1A1A, onError: #FFFFFF, errorContainer: #FFDAD6, onErrorContainer: #410002,
+        background: #F4F4F6, onBackground: #1A1A1E, surface: #F8F8FA, onSurface: #1A1A1E,
+        surfaceVariant: #E0E0E6, onSurfaceVariant: #44444C, outline: #74747C, outlineVariant: #D0D0D6,
+        shadow: #000000, scrim: #000000, inverseSurface: #26262A, inverseOnSurface: #F0F0F4, inversePrimary: #C8C8D0,
+        primaryFixed: #E8E8F0, onPrimaryFixed: #1A1A1E, primaryFixedDim: #C8C8D0, onPrimaryFixedVariant: #4A4A54,
+        secondaryFixed: #D8E0EC, onSecondaryFixed: #101820, secondaryFixedDim: #B0B8C8, onSecondaryFixedVariant: #3A4454,
+        tertiaryFixed: #D0E8E4, onTertiaryFixed: #0C1C1C, tertiaryFixedDim: #A8C8C0, onTertiaryFixedVariant: #3A5450,
+        surfaceDim: #D8D8DE, surfaceBright: #F8F8FA, surfaceContainerLowest: #FFFFFF, surfaceContainerLow: #F0F0F4,
+        surfaceContainer: #E8E8EC, surfaceContainerHigh: #E0E0E6, surfaceContainerHighest: #D8D8DE,
+    };
+
+    out property <MaterialSchemes> midnight: { light: BrandMaterial.midnight-light, dark: BrandMaterial.midnight-dark };
+    out property <MaterialSchemes> royal: { light: BrandMaterial.royal-light, dark: BrandMaterial.royal-dark };
+    out property <MaterialSchemes> ocean: { light: BrandMaterial.ocean-light, dark: BrandMaterial.ocean-dark };
+    out property <MaterialSchemes> forest: { light: BrandMaterial.forest-light, dark: BrandMaterial.forest-dark };
+    out property <MaterialSchemes> ember: { light: BrandMaterial.ember-light, dark: BrandMaterial.ember-dark };
+    out property <MaterialSchemes> graphite: { light: BrandMaterial.graphite-light, dark: BrandMaterial.graphite-dark };
+    out property <MaterialSchemes> schemes: { light: BrandMaterial.midnight-light, dark: BrandMaterial.midnight-dark };
+}
